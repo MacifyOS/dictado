@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import re
 import tomllib
 from dataclasses import dataclass, field, fields
 from pathlib import Path
@@ -145,3 +146,28 @@ def write_default(path: Path = CONFIG_FILE) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(DEFAULT_TOML, encoding="utf-8")
     return True
+
+
+def toml_str(value: str) -> str:
+    """A TOML basic string."""
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def toml_list(values: list[str]) -> str:
+    return "[" + ", ".join(toml_str(v) for v in values) + "]"
+
+
+def set_value(key: str, value: str, path: Path = CONFIG_FILE) -> None:
+    """Replace ``key = …`` in the file, keeping the comments, or append it.
+
+    `value` must already be valid TOML (see `toml_str` and `toml_list`).
+    """
+    write_default(path)
+    text = path.read_text(encoding="utf-8")
+    line = f"{key} = {value}"
+    pattern = re.compile(rf"^{re.escape(key)}\s*=.*$", re.MULTILINE)
+    if pattern.search(text):
+        text = pattern.sub(lambda _m: line, text, count=1)
+    else:
+        text = text.rstrip("\n") + f"\n{line}\n"
+    path.write_text(text, encoding="utf-8")

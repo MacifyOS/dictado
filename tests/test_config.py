@@ -35,3 +35,20 @@ def test_threads(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_models_without_duplicates() -> None:
     cfg = config.Config(dictation_model="base", transcription_model="base", detect_model="")
     assert cfg.models == ["base"]
+
+
+def test_set_value_keeps_comments(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    config.set_value("dictation_model", config.toml_str("medium"), path)
+    config.set_value("languages", config.toml_list(["en"]), path)
+    config.set_value("new_key", "true", path)
+    text = path.read_text(encoding="utf-8")
+    assert "# Dictado settings" in text
+    assert text.endswith("new_key = true\n")
+    cfg = config.load(path)
+    assert cfg.dictation_model == "medium"
+    assert cfg.languages == ["en"]
+
+
+def test_toml_str_escapes() -> None:
+    assert config.toml_str('a "b" \\c') == '"a \\"b\\" \\\\c"'

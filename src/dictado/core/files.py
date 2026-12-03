@@ -36,3 +36,23 @@ def timestamp(seconds: float) -> str:
     """`HH:MM:SS` for a position in a file."""
     s = int(seconds)
     return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def text_preview(path: Path, lines: int = 3, limit: int = 220) -> str:
+    """The first lines of text of a transcript, without headers and timestamps."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    out: list[str] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and "] " in line:
+            line = line.split("] ", 1)[1]
+        out.append(line)
+        if len(out) == lines:
+            break
+    snippet = "\n".join(out)
+    return snippet if len(snippet) <= limit else snippet[: limit - 1].rstrip() + "…"
