@@ -1,0 +1,18 @@
+#!/bin/sh
+# Create Dictado's private Python environment and turn on its user service.
+set -e
+
+VENV=/opt/dictado/venv
+
+if [ "$1" = "configure" ]; then
+    rm -rf "$VENV"
+    python3 -m venv --system-site-packages "$VENV"
+    "$VENV/bin/pip" install --quiet --no-cache-dir --disable-pip-version-check \
+        /opt/dictado/wheels/*.whl
+    systemctl --global enable dictado.service >/dev/null 2>&1 || true
+    glib-compile-schemas /usr/share/gnome-shell/extensions/dictado@dictado.dev/schemas || true
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+    echo "Dictado is installed. Log out and back in, then hold Super+J and speak."
+fi
+exit 0

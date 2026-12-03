@@ -75,7 +75,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck install.sh uninstall.sh docs/install.sh tests/shell/*.sh
+      - run: shellcheck install.sh uninstall.sh docs/install.sh tests/shell/*.sh packaging/debian/build.sh packaging/debian/DEBIAN/postinst packaging/debian/DEBIAN/prerm packaging/debian/DEBIAN/postrm
 
   windows:
     name: Windows (tests and installer)
@@ -98,4 +98,31 @@ jobs:
           path: |
             dist/DictadoSetup.exe
             dist/DictadoSetup.exe.sha256
+          retention-days: 14
+
+  deb:
+    name: Linux package (.deb)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: packaging/debian/build.sh
+      - name: Install it like a user would
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ./dist/dictado_*_all.deb
+      - name: Check the installation
+        run: |
+          dictado --version
+          systemctl --global is-enabled dictado.service
+          test -f /usr/share/gnome-shell/extensions/dictado@dictado.dev/schemas/gschemas.compiled
+          /opt/dictado/venv/bin/python -c "import dictado.engine, faster_whisper"
+      - name: Remove it
+        run: |
+          sudo apt-get remove -y dictado
+          test ! -e /opt/dictado/venv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dictado-deb
+          path: dist/dictado_*_all.deb*
           retention-days: 14

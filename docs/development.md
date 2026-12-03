@@ -38,5 +38,7 @@ npm ci             # ESLint for the extension
 1. Update `__version__` in `src/dictado/__init__.py`, `version-name` in the extension's
    `metadata.json` and `CHANGELOG.md`, in a pull request.
 2. After it is merged, tag `main`: `git tag -a vX.Y.Z -m "Dictado X.Y.Z" && git push origin vX.Y.Z`.
-3. The release workflow builds the source archive with its SHA-256 and publishes the GitHub
-   release, which the one-line installer downloads.
+3. The release workflow publishes the GitHub release with, each next to its SHA-256:
+   - `dictado-X.Y.Z.tar.gz` — the source, used by the one-line installer;
+   - `dictado_X.Y.Z_all.deb` — Ubuntu package (`packaging/debian/build.sh`);
+   - `DictadoSetup.exe` — Windows installer (`packaging/windows/build.ps1`).

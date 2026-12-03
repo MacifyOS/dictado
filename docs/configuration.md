@@ -49,6 +49,10 @@ without you.
 
 ## Uninstall
 
+Installed from the **.deb**: remove *Dictado* in the App Center, or `sudo apt remove dictado`.
+
+Installed with the **one-line command**:
+
 ```bash
 ~/.local/share/dictado/src/uninstall.sh
 ```

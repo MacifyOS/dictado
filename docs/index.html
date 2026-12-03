@@ -201,7 +201,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Install</span>
           <h2 id="install-title">Linux or Windows.</h2>
-          <p class="lead">One command on Linux, one installer on Windows. Both check the download's SHA-256 fingerprint and install Dictado for your user only.</p>
+          <p class="lead">Download, double-click, done — or one command if you prefer. Every download comes with its SHA-256 fingerprint.</p>
         </div>
         <div class="card reveal" data-delay="1">
           <div class="tabs" role="tablist">
@@ -210,6 +210,8 @@
             <button type="button" role="tab" aria-selected="false" aria-controls="tab-source" id="t-source">From source</button>
           </div>
           <div class="tab-panel" id="tab-linux" role="tabpanel" aria-labelledby="t-linux">
+            <a class="btn btn-primary" id="download-deb" href="https://github.com/MacifyOS/dictado/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download for Ubuntu (.deb)</a>
+            <p class="note">Double-click the file and choose <b>Install</b> in the App Center. Or, in a terminal:</p>
             <div class="code"><code>curl -fsSL https://macifyos.github.io/dictado/install.sh | bash</code><button class="copy" type="button">Copy</button></div>
             <p class="note">Ubuntu 24.04 or later with GNOME 48–50. Then log out and back in: a microphone appears in the top bar.</p>
           </div>
