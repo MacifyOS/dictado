@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Dictado — Speak. It types.</title>
-  <meta name="description" content="Private voice dictation and transcription for GNOME. Whisper runs on your own computer: no cloud, no account.">
+  <meta name="description" content="Private voice dictation and transcription for Linux and Windows. Whisper runs on your own computer: no cloud, no account.">
   <meta name="theme-color" content="#120f1d">
   <meta property="og:title" content="Dictado — Speak. It types.">
   <meta property="og:description" content="Press a shortcut, speak, and the text appears at your cursor. Everything stays on your computer.">
@@ -43,14 +43,14 @@
       <img class="hero-icon reveal" src="assets/img/icon.svg" alt="">
       <h1 id="hero-title" class="reveal" data-delay="1">Dictado</h1>
       <p class="tagline reveal" data-delay="1">Speak. It types.</p>
-      <p class="lead reveal" data-delay="2">Voice dictation for GNOME that runs entirely on your computer. No cloud, no account, nothing leaves it.</p>
+      <p class="lead reveal" data-delay="2">Voice dictation for Linux and Windows that runs entirely on your computer. No cloud, no account, nothing leaves it.</p>
       <div class="hero-actions reveal" data-delay="2">
         <a class="btn btn-primary" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Install Dictado</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
       <div class="hero-meta reveal" data-delay="3">
         <span class="pill">Latest <b id="version">…</b></span>
-        <span class="pill">GNOME 48–50 · Wayland</span>
+        <span class="pill">Linux · Windows</span>
         <span class="pill">Free · MIT</span>
       </div>
 
@@ -200,23 +200,28 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Install</span>
-          <h2 id="install-title">One command.</h2>
-          <p class="lead">It installs anything missing from Ubuntu (asking for your password only then), checks the download's SHA-256 fingerprint and sets up Dictado for your user.</p>
+          <h2 id="install-title">Linux or Windows.</h2>
+          <p class="lead">One command on Linux, one installer on Windows. Both check the download's SHA-256 fingerprint and install Dictado for your user only.</p>
         </div>
         <div class="card reveal" data-delay="1">
           <div class="tabs" role="tablist">
-            <button type="button" role="tab" aria-selected="true" aria-controls="tab-quick" id="t-quick">One command</button>
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-linux" id="t-linux">Linux</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-windows" id="t-windows">Windows</button>
             <button type="button" role="tab" aria-selected="false" aria-controls="tab-source" id="t-source">From source</button>
           </div>
-          <div class="tab-panel" id="tab-quick" role="tabpanel" aria-labelledby="t-quick">
+          <div class="tab-panel" id="tab-linux" role="tabpanel" aria-labelledby="t-linux">
             <div class="code"><code>curl -fsSL https://macifyos.github.io/dictado/install.sh | bash</code><button class="copy" type="button">Copy</button></div>
+            <p class="note">Ubuntu 24.04 or later with GNOME 48–50. Then log out and back in: a microphone appears in the top bar.</p>
+          </div>
+          <div class="tab-panel" id="tab-windows" role="tabpanel" aria-labelledby="t-windows" hidden>
+            <a class="btn btn-primary" href="https://github.com/MacifyOS/dictado/releases/latest/download/DictadoSetup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download for Windows</a>
+            <p class="note">Windows 10 or 11, 64-bit. No administrator rights needed. Dictado appears next to the clock; hold <kbd>Ctrl</kbd> <kbd>Win</kbd> <kbd>J</kbd> and speak. Windows may show “Windows protected your PC” the first time: choose <b>More info → Run anyway</b>.</p>
           </div>
           <div class="tab-panel" id="tab-source" role="tabpanel" aria-labelledby="t-source" hidden>
-            <div class="code"><code>sudo apt install python3-venv python3-gi ffmpeg pipewire-bin</code><button class="copy" type="button">Copy</button></div>
             <div class="code"><code>git clone https://github.com/MacifyOS/dictado.git</code><button class="copy" type="button">Copy</button></div>
             <div class="code"><code>cd dictado &amp;&amp; ./install.sh</code><button class="copy" type="button">Copy</button></div>
           </div>
-          <p class="note">Then log out and back in: a microphone appears in the top bar. The speech models (about 350 MB) download once.</p>
+          <p class="note">The speech models (about 350 MB) download once, the first time.</p>
         </div>
       </div>
     </section>

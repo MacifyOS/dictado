@@ -10,6 +10,9 @@ Dictado now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
 
 ### Added
 
+- **Dictado for Windows** 10 and 11: a setup program, an icon next to the clock, and the same
+  dictation (hold <kbd>Ctrl</kbd>+<kbd>Win</kbd>+<kbd>J</kbd>, or tap it for hands-free) and
+  file transcription as on Linux. Everything still runs on your computer.
 - **Software Update**: Dictado checks for new versions once a day and notifies you; update with
   one click from Dictado Settings. The download's SHA-256 fingerprint is verified first. Turn the
   daily check off with *Check Automatically* or `check_updates = false`.

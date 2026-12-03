@@ -118,3 +118,19 @@ Whisper always processes 30-second windows, so a short dictation costs about as 
 
 **Why faster-whisper:** it installs with `pip` without compiling, has wheels for current Python,
 runs int8 on the CPU (fast and light) and includes Silero VAD to skip silence.
+
+## Windows
+
+Windows has no D-Bus or GNOME Shell, so the same use cases run in one tray process with Windows
+adapters (`src/dictado/windows/`):
+
+| Linux adapter | Windows adapter |
+| --- | --- |
+| `pw-record` (`audio/capture.py`) | WASAPI through sounddevice (`windows/capture.py`) |
+| GNOME Shell extension: shortcut and typing | pynput: global shortcut and Unicode typing (`windows/keyboard.py`) |
+| D-Bus service and notifications | Tray icon and its notifications (`windows/tray.py`) |
+| ffmpeg (`audio/decode.py`) | PyAV, bundled with faster-whisper (`windows/app.py`) |
+
+The hold-or-tap rule of the shortcut is shared (`core/shortcut.py`). The installer is built by CI
+with PyInstaller and Inno Setup (`packaging/windows/`); the packaged app runs `--self-test`
+(decode, voice detection and Whisper) before the installer is made.
