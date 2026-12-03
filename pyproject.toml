@@ -48,7 +48,7 @@ version = { attr = "dictado.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-dictado = ["py.typed", "desktop/*.xml"]
+dictado = ["py.typed", "desktop/*.xml", "desktop/*.css"]
 
 # --- Ruff -------------------------------------------------------------------
 [tool.ruff]
