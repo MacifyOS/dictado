@@ -75,4 +75,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck install.sh uninstall.sh tests/shell/*.sh
+      - run: shellcheck install.sh uninstall.sh docs/install.sh tests/shell/*.sh
