@@ -1,0 +1,8 @@
+#!/bin/sh
+# The environment is created by postinst, so dpkg does not know its files.
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    rm -rf /opt/dictado/venv
+    rm -f /usr/share/gnome-shell/extensions/dictado@dictado.dev/schemas/gschemas.compiled
+fi
+exit 0
