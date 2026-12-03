@@ -55,6 +55,9 @@ system_label = "Others"
 
 # Drop microphone phrases that repeat what the speakers are playing.
 echo_filter = true
+
+# Look for new versions of Dictado once a day and notify when there is one.
+check_updates = true
 """
 
 # SHA-256 of the file written by version 0.1.0 (Spanish defaults). If it was
@@ -78,6 +81,7 @@ class Config:
     mic_label: str = "Me"
     system_label: str = "Others"
     echo_filter: bool = True
+    check_updates: bool = True
 
     @property
     def dictation_path(self) -> Path:
