@@ -13,12 +13,16 @@ from typing import Any
 
 log = logging.getLogger(__name__)
 
-CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "dictado"
+if os.name == "nt":
+    CONFIG_DIR = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) / "Dictado"
+else:
+    CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "dictado"
 CONFIG_FILE = CONFIG_DIR / "config.toml"
 
 DEFAULT_TOML = """\
 # Dictado settings. Delete a line to go back to its default.
-# After changing this file: systemctl --user restart dictado
+# After changing this file, restart Dictado
+# (on Linux: systemctl --user restart dictado).
 
 # Whisper models: tiny, base, small, medium, large-v3-turbo...
 # They are downloaded once to ~/.cache/huggingface.
@@ -58,6 +62,9 @@ echo_filter = true
 
 # Look for new versions of Dictado once a day and notify when there is one.
 check_updates = true
+
+# Windows only: the dictation shortcut (on Linux it is set in Dictado Settings).
+windows_shortcut = "ctrl+win+j"
 """
 
 # SHA-256 of the file written by version 0.1.0 (Spanish defaults). If it was
@@ -82,6 +89,7 @@ class Config:
     system_label: str = "Others"
     echo_filter: bool = True
     check_updates: bool = True
+    windows_shortcut: str = "ctrl+win+j"
 
     @property
     def dictation_path(self) -> Path:
