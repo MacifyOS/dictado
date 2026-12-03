@@ -175,13 +175,13 @@ async function loadReleases() {
     version.textContent = releases[0].tag_name;
     list.replaceChildren(...releases.map((r, i) => releaseCard(r, i === 0)));
   } catch {
-    version.textContent = "on GitHub";
+    version.textContent = "coming soon";
     const card = document.createElement("div");
     card.className = "card";
     const link = Object.assign(document.createElement("a"), {
-      href: `https://github.com/${REPO}/releases`, textContent: "GitHub Releases",
+      href: `https://github.com/${REPO}/blob/main/CHANGELOG.md`, textContent: "changelog",
     });
-    card.append("See every version on ", link, ".");
+    card.append("The first release in Macify OS is on its way. Until then, see the ", link, ".");
     list.replaceChildren(card);
   }
 }
