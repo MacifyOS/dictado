@@ -140,7 +140,9 @@ function setupCopy() {
 
 /* Releases from GitHub (no innerHTML from the network: built with DOM nodes) ------- */
 function inlineMarkdown(parent, text) {
-  // **bold** and `code` only.
+  // **bold** and `code`; <kbd> tags, *italics* and links are shown as plain text.
+  text = text.replace(/<\/?kbd>/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/<(https?:[^>]+)>/g, "$1").replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1$2");
   for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)) {
     if (!part) continue;
     if (part.startsWith("**")) parent.append(Object.assign(document.createElement("b"), { textContent: part.slice(2, -2) }));

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -48,8 +49,16 @@ class Release:
         for raw in self.notes.splitlines():
             line = raw.strip()
             if line.startswith(("- ", "* ")):
-                items.append(line[2:].replace("**", "").replace("`", ""))
+                items.append(plain_text(line[2:]))
         return items
+
+
+def plain_text(markdown: str) -> str:
+    """Release-note Markdown as plain text: no emphasis, code marks, <kbd> or link targets."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", markdown)
+    text = re.sub(r"</?kbd>", "", text)
+    text = re.sub(r"<(https?:[^>]+)>", r"\1", text)
+    return text.replace("**", "").replace("*", "").replace("`", "")
 
 
 def parse_release(data: dict[str, object]) -> Release | None:

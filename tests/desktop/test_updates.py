@@ -41,3 +41,12 @@ def test_daily_check_is_throttled(tmp_path: Path) -> None:
     assert due(stamp, now=1_000_000)
     assert not due(stamp, now=1_000_000 + 3600)
     assert due(stamp, now=1_000_000 + 25 * 3600)
+
+
+def test_plain_text() -> None:
+    assert (
+        updates.plain_text(
+            "**Bold** hold <kbd>Ctrl</kbd>+<kbd>J</kbd>, *Settings*, [site](https://x.y)"
+        )
+        == "Bold hold Ctrl+J, Settings, site"
+    )
