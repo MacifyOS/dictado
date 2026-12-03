@@ -103,14 +103,20 @@ jobs:
   deb:
     name: Linux package (.deb)
     runs-on: ubuntu-24.04
+    # The package needs GNOME 48+, so it is installed on Ubuntu 26.04.
+    container: ubuntu:26.04
     steps:
+      - name: Build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3-pip python3-venv
       - uses: actions/checkout@v4
       - name: Build
-        run: packaging/debian/build.sh
-      - name: Install it like a user would
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ./dist/dictado_*_all.deb
+          python3 -m venv /tmp/build-env
+          PATH=/tmp/build-env/bin:$PATH packaging/debian/build.sh
+      - name: Install it like a user would
+        run: DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/dictado_*_all.deb
       - name: Check the installation
         run: |
           dictado --version
@@ -119,7 +125,7 @@ jobs:
           /opt/dictado/venv/bin/python -c "import dictado.engine, faster_whisper"
       - name: Remove it
         run: |
-          sudo apt-get remove -y dictado
+          apt-get remove -y dictado
           test ! -e /opt/dictado/venv
       - uses: actions/upload-artifact@v4
         with:
