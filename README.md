@@ -14,7 +14,7 @@
 </p>
 
 Dictado turns your voice into text on Linux and Windows. Whisper runs **on your own computer**: no account,
-no cloud, nothing leaves it. Part of [Macify OS](https://github.com/MacifyOS).
+no cloud, nothing leaves it. Part of [Ubuntu Tools](https://github.com/MacifyOS).
 
 ## Dictate anywhere
 

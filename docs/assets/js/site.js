@@ -216,7 +216,7 @@ async function loadReleases() {
     const link = Object.assign(document.createElement("a"), {
       href: `https://github.com/${REPO}/blob/main/CHANGELOG.md`, textContent: "changelog",
     });
-    card.append("The first release in Macify OS is on its way. Until then, see the ", link, ".");
+    card.append("The first release in Ubuntu Tools is on its way. Until then, see the ", link, ".");
     list.replaceChildren(card);
   }
 }

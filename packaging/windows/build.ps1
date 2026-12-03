@@ -18,7 +18,7 @@ $parts = ($numeric.Split(".") + @("0", "0", "0"))[0..3] -join ", "
 VSVersionInfo(
   ffi=FixedFileInfo(filevers=($parts), prodvers=($parts)),
   kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('CompanyName', 'Macify OS'),
+    StringStruct('CompanyName', 'Ubuntu Tools'),
     StringStruct('FileDescription', 'Dictado - private voice dictation'),
     StringStruct('FileVersion', '$version'),
     StringStruct('ProductName', 'Dictado'),
