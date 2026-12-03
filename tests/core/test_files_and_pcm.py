@@ -45,7 +45,10 @@ def test_pcm_conversion_and_levels() -> None:
 
 def test_text_preview_skips_headers_and_times(tmp_path: Path) -> None:
     path = tmp_path / "t.txt"
-    path.write_text("# Transcript\n\n[10:00:00] Me: hola\n[10:00:02] Others: qué tal\nfin\nmore\n")
+    path.write_text(
+        "# Transcript\n\n[10:00:00] Me: hola\n[10:00:02] Others: qué tal\nfin\nmore\n",
+        encoding="utf-8",
+    )
     assert text_preview(path) == "Me: hola\nOthers: qué tal\nfin"
     assert text_preview(path, limit=6) == "Me: h…"
     assert text_preview(tmp_path / "missing.txt") == ""
