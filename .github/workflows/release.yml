@@ -22,6 +22,9 @@ jobs:
           test "$tag" = "$code" && test "$tag" = "$ext"
           grep -q "^## $tag " CHANGELOG.md
 
+      - name: Build the .deb package
+        run: packaging/debian/build.sh
+
       - name: Build the source archive
         run: |
           name="dictado-${GITHUB_REF_NAME#v}"
@@ -49,6 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dictado-*.tar.gz dictado-*.tar.gz.sha256 \
+            dist/dictado_*_all.deb dist/dictado_*_all.deb.sha256 \
             --title "Dictado ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
 
   windows:
