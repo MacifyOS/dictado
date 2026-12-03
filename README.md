@@ -32,9 +32,11 @@ Got a recording? `dictado transcribe class.mp4` writes `class.txt` with timestam
 ## Install
 
 ```bash
-sudo apt install python3-venv python3-gi ffmpeg pipewire-bin
 curl -fsSL https://macifyos.github.io/dictado/install.sh | bash
 ```
+
+It installs whatever Ubuntu is missing (asking for your password only then) and sets up Dictado
+for your user.
 
 Then **log out and back in**. Ubuntu 26.04 with GNOME 48–50.
 

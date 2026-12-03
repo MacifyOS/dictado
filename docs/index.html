@@ -200,8 +200,8 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Install</span>
-          <h2 id="install-title">Ready in two commands.</h2>
-          <p class="lead">For your user only, no sudo. The installer checks the download's SHA-256 fingerprint.</p>
+          <h2 id="install-title">One command.</h2>
+          <p class="lead">It installs anything missing from Ubuntu (asking for your password only then), checks the download's SHA-256 fingerprint and sets up Dictado for your user.</p>
         </div>
         <div class="card reveal" data-delay="1">
           <div class="tabs" role="tablist">
@@ -209,10 +209,10 @@
             <button type="button" role="tab" aria-selected="false" aria-controls="tab-source" id="t-source">From source</button>
           </div>
           <div class="tab-panel" id="tab-quick" role="tabpanel" aria-labelledby="t-quick">
-            <div class="code"><code>sudo apt install python3-venv python3-gi ffmpeg pipewire-bin</code><button class="copy" type="button">Copy</button></div>
             <div class="code"><code>curl -fsSL https://macifyos.github.io/dictado/install.sh | bash</code><button class="copy" type="button">Copy</button></div>
           </div>
           <div class="tab-panel" id="tab-source" role="tabpanel" aria-labelledby="t-source" hidden>
+            <div class="code"><code>sudo apt install python3-venv python3-gi ffmpeg pipewire-bin</code><button class="copy" type="button">Copy</button></div>
             <div class="code"><code>git clone https://github.com/MacifyOS/dictado.git</code><button class="copy" type="button">Copy</button></div>
             <div class="code"><code>cd dictado &amp;&amp; ./install.sh</code><button class="copy" type="button">Copy</button></div>
           </div>
