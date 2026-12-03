@@ -134,16 +134,17 @@ kbd { display: inline-block; min-width: 1.9em; text-align: center; font-size: 0.
 .demo .comment { color: #9a9aa2; }
 .demo .typed { color: #1d1d1f; }
 .caret { display: inline-block; width: 2px; height: 1.2em; background: var(--violet); vertical-align: text-bottom; margin-left: 1px; animation: blink 1s steps(1) infinite; }
-.listening { display: flex; align-items: center; gap: 12px; width: max-content; margin: -22px auto 0; position: relative;
+.listening { display: flex; align-items: center; gap: 12px; width: max-content; margin: 22px auto 0; position: relative;
   padding: 10px 20px; border-radius: 999px; background: #18161f; border: 1px solid #34303f; font-size: 14px; font-weight: 700;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); transition: opacity 300ms, transform 300ms var(--ease); }
-.listening.idle { opacity: 0.55; transform: scale(0.96); }
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+.listening .label { min-width: 74px; }
+.listening.idle .dot { background: #30d158; animation: none; }
+.listening.idle .wave { display: none; }
 .listening .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.6); animation: pulse 1.6s infinite; }
 .wave { display: flex; gap: 3px; align-items: center; height: 22px; }
 .wave i { width: 4px; height: 6px; border-radius: 2px; background: linear-gradient(var(--peach), var(--pink)); animation: wave 1s ease-in-out infinite; }
 .wave i:nth-child(2) { animation-delay: 0.12s; } .wave i:nth-child(3) { animation-delay: 0.24s; }
 .wave i:nth-child(4) { animation-delay: 0.36s; } .wave i:nth-child(5) { animation-delay: 0.48s; }
-.listening.idle .wave i { animation-play-state: paused; }
 
 /* Steps */
 .step-num { position: absolute; top: 22px; right: 24px; font-size: 54px; font-weight: 800; line-height: 1;

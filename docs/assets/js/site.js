@@ -77,17 +77,23 @@ const PHRASES = [
 function setupDemo() {
   const typed = document.getElementById("typed");
   const pill = document.getElementById("listening");
+  const label = document.getElementById("listening-label");
+  const setState = listening => {
+    pill.classList.toggle("idle", !listening);
+    label.textContent = listening ? "Listening" : "Done";
+  };
   if (reducedMotion) {
     typed.textContent = PHRASES[0];
+    setState(false);
     return;
   }
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   (async () => {
     for (let i = 0; ; i = (i + 1) % PHRASES.length) {
       typed.textContent = "";
-      pill.classList.remove("idle");
+      setState(true);
       await wait(1900);                       // speaking
-      pill.classList.add("idle");
+      setState(false);
       for (const char of PHRASES[i]) {        // the text arrives quickly, like a paste
         typed.textContent += char;
         await wait(18);
