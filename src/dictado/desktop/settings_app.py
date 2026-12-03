@@ -1,4 +1,4 @@
-"""Dictado Settings: a GTK 4 / libadwaita app with Dictado's own name and icon.
+"""Dictado Settings: a GTK 4 / libadwaita app with Dictado's own name, icon and Macify's look.
 
 The extension's preferences would be hosted by GNOME's Extensions app (and the
 dock would show its icon), so this app edits the same GSettings (shortcuts,
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
@@ -16,13 +17,15 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from dictado import __version__, config  # noqa: E402
+from dictado.desktop import wallpaper  # noqa: E402
 
 APP_ID = "dev.dictado.App"
 SCHEMA_ID = "org.gnome.shell.extensions.dictado"
 UUID = "dictado@dictado.dev"
+ICON_NAME = "dev.dictado.Dictado"
 RESTART_DELAY_MS = 800
 
 INSERT_METHODS = [
@@ -63,37 +66,86 @@ def _index(options: list[tuple[Any, str]], value: Any, default: int) -> int:
     return next((i for i, (v, _) in enumerate(options) if v == value), default)
 
 
-class Window(Adw.PreferencesWindow):  # type: ignore[misc]
+class Window(Adw.ApplicationWindow):  # type: ignore[misc]
+    """Settings in Macify's style: glass cards over the blurred wallpaper."""
+
     def __init__(self, app: Any) -> None:
-        super().__init__(
-            application=app,
-            title="Dictado",
-            default_width=560,
-            default_height=680,
-            search_enabled=False,
-        )
-        self.set_icon_name("dev.dictado.Dictado")
+        super().__init__(application=app, title="Dictado", default_width=600, default_height=760)
+        self.add_css_class("dictado")
+        self.set_icon_name(ICON_NAME)
         self.cfg = config.load()
         self.settings = extension_settings()
         self._restart_id = 0
-        page = Adw.PreferencesPage(title="Dictado", icon_name="audio-input-microphone-symbolic")
-        self.add(page)
+
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26, margin_bottom=32)
+        content.append(self._hero())
         if self.settings:
-            page.add(self._shortcuts())
-            page.add(self._typing())
+            content.append(self._shortcuts())
+            content.append(self._typing())
         else:
-            page.add(
+            content.append(
                 Adw.PreferencesGroup(
                     title="Extension not installed",
-                    description="Install Dictado's GNOME Shell extension "
-                    "to set shortcuts and typing.",
+                    description=(
+                        "Install Dictado's GNOME Shell extension to set shortcuts and typing."
+                    ),
                 )
             )
-        page.add(self._speech())
-        page.add(self._folders())
-        about = Adw.PreferencesGroup()
-        about.add(Adw.ActionRow(title="Version", subtitle=__version__))
-        page.add(about)
+        content.append(self._speech())
+        content.append(self._folders())
+        content.append(self._about())
+
+        clamp = Adw.Clamp(maximum_size=560, margin_start=24, margin_end=24, child=content)
+        scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=clamp)
+
+        backdrop = Gtk.Picture(
+            content_fit=Gtk.ContentFit.COVER, can_shrink=True, css_classes=["dc-backdrop"]
+        )
+        image = wallpaper.current()
+        if image:
+            backdrop.set_filename(str(image))
+        overlay = Gtk.Overlay(child=backdrop)
+        overlay.add_overlay(Gtk.Box(css_classes=["dc-tint"]))
+        overlay.add_overlay(scroller)
+
+        toolbar = Adw.ToolbarView(
+            content=overlay, top_bar_style=Adw.ToolbarStyle.FLAT, extend_content_to_top_edge=True
+        )
+        toolbar.add_top_bar(Adw.HeaderBar(title_widget=Gtk.Label(label="")))
+        self.toasts = Adw.ToastOverlay(child=toolbar)
+        self.set_content(self.toasts)
+
+    # -- hero --------------------------------------------------------------------------
+    def _hero(self) -> Any:
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_top=56)
+        icon = Gtk.Image(icon_name=ICON_NAME, pixel_size=96, css_classes=["dc-icon", "dc-float"])
+        box.append(icon)
+        box.append(Gtk.Label(label="Dictado", css_classes=["dc-title"]))
+        box.append(
+            Gtk.Label(
+                label="Speak and the text appears where you type.",
+                css_classes=["dc-subtitle"],
+                wrap=True,
+                justify=Gtk.Justification.CENTER,
+            )
+        )
+        box.append(
+            Gtk.Label(
+                label="Runs on this computer · nothing leaves it",
+                css_classes=["dc-pill"],
+                halign=Gtk.Align.CENTER,
+                margin_top=4,
+            )
+        )
+        buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, margin_top=14)
+        transcribe = Gtk.Button(label="Transcribe Files…", css_classes=["dc-cta"])
+        transcribe.connect("clicked", lambda _b: _run_dictado("pick"))
+        folder = Gtk.Button(label="Open Dictations", css_classes=["dc-ghost"])
+        folder.connect("clicked", lambda _b: self._open(self.cfg.dictation_path))
+        buttons.append(transcribe)
+        buttons.append(folder)
+        box.append(buttons)
+        return box
 
     # -- extension settings (GSettings) -------------------------------------------
     def _shortcuts(self) -> Any:
@@ -203,10 +255,10 @@ class Window(Adw.PreferencesWindow):  # type: ignore[misc]
     def _restart_service(self) -> bool:
         self._restart_id = 0
         subprocess.Popen(["systemctl", "--user", "try-restart", "dictado.service"])  # noqa: S607
-        self.add_toast(Adw.Toast(title="Settings saved", timeout=2))
+        self.toasts.add_toast(Adw.Toast(title="Settings saved", timeout=2))
         return False
 
-    # -- folders ---------------------------------------------------------------------
+    # -- folders and about ---------------------------------------------------------------
     def _folders(self) -> Any:
         group = Adw.PreferencesGroup(title="Saved Text")
         home = str(Path.home())
@@ -223,14 +275,38 @@ class Window(Adw.PreferencesWindow):  # type: ignore[misc]
         return group
 
     @staticmethod
+    def _about() -> Any:
+        group = Adw.PreferencesGroup()
+        group.add(Adw.ActionRow(title="Version", subtitle=__version__))
+        return group
+
+    @staticmethod
     def _open(path: Path) -> None:
         path.mkdir(parents=True, exist_ok=True)
         Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(str(path)).get_uri(), None)
 
 
+def _run_dictado(*args: str) -> None:
+    """Run a dictado subcommand in the background with this same Python."""
+    subprocess.Popen([sys.executable, "-m", "dictado", *args])  # noqa: S603
+
+
+def install_style() -> None:
+    """Load the Macify-style stylesheet above the user's GTK theme."""
+    provider = Gtk.CssProvider()
+    provider.load_from_string(
+        (resources.files(__package__) / "style.css").read_text(encoding="utf-8")
+    )
+    Gtk.StyleContext.add_provider_for_display(
+        Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1
+    )
+
+
 def main() -> int:
     GLib.set_application_name("Dictado")
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
+
+    app.connect("startup", lambda _a: install_style())
 
     def activate(application: Any) -> None:
         window = application.get_active_window() or Window(application)
