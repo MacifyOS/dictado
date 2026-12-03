@@ -25,6 +25,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+windows = [
+    "sounddevice>=0.5; sys_platform == 'win32'",
+    "pynput>=1.7.7; sys_platform == 'win32'",
+    "pystray>=0.19.5; sys_platform == 'win32'",
+    "Pillow>=11; sys_platform == 'win32'",
+]
 dev = [
     "mypy>=1.13",
     "pytest>=8.3",
@@ -41,6 +47,9 @@ Changelog = "https://github.com/MacifyOS/dictado/blob/main/CHANGELOG.md"
 [project.scripts]
 dictado = "dictado.cli:main"
 
+[project.gui-scripts]
+dictado-tray = "dictado.windows.app:main"
+
 [tool.setuptools.dynamic]
 version = { attr = "dictado.__version__" }
 
@@ -48,7 +57,7 @@ version = { attr = "dictado.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-dictado = ["py.typed", "desktop/*.xml", "desktop/*.css"]
+dictado = ["py.typed", "desktop/*.xml", "desktop/*.css", "windows/*.png"]
 
 # --- Ruff -------------------------------------------------------------------
 [tool.ruff]
@@ -83,7 +92,7 @@ mypy_path = "src"
 exclude = ["^tests/shell/"]
 
 [[tool.mypy.overrides]]
-module = ["faster_whisper.*", "gi.*"]
+module = ["faster_whisper.*", "gi.*", "sounddevice.*", "pynput.*", "pystray.*", "PIL.*"]
 ignore_missing_imports = true
 
 # --- Pytest -----------------------------------------------------------------
