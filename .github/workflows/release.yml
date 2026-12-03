@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          code="$(python3 -c 'import re,pathlib; print(re.search(r"__version__ = \"(.+)\"", pathlib.Path("src/dictado/__init__.py").read_text())[1])')"
+          ext="$(python3 -c 'import json,glob; print(json.load(open(glob.glob("extension/*/metadata.json")[0]))["version-name"])')"
+          echo "tag=$tag code=$code extension=$ext"
+          test "$tag" = "$code" && test "$tag" = "$ext"
+          grep -q "^## $tag " CHANGELOG.md
+
+      - name: Build the source archive
+        run: |
+          name="dictado-${GITHUB_REF_NAME#v}"
+          git archive --format=tar.gz --prefix="$name/" -o "$name.tar.gz" "$GITHUB_REF_NAME"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+
+      - name: Release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## " v " " {found=1; next}
+            found && /^## / {exit}
+            found {print}
+          ' CHANGELOG.md > notes.md
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dictado-*.tar.gz dictado-*.tar.gz.sha256 \
+            --title "Dictado ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
