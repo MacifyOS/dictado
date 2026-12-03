@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from dictado import __version__, config
-from dictado.core.pcm import RATE, Audio
+from dictado.core.pcm import Audio
 from dictado.core.segmentation import SpeechStamp
 from dictado.core.shortcut import Action, PushToTalk
 from dictado.engine import Engine, speech_stamps
@@ -29,10 +29,9 @@ MEDIA_PATTERNS = "*.mp3 *.m4a *.wav *.ogg *.opus *.flac *.mp4 *.mkv *.webm *.mov
 
 def decode(path: Path) -> Audio:
     """Any audio or video file → 16 kHz mono, with PyAV (no ffmpeg install needed)."""
-    from faster_whisper import decode_audio
+    from dictado.audio.pyav import decode_file
 
-    audio: Audio = decode_audio(str(path), sampling_rate=RATE)
-    return audio
+    return decode_file(path)
 
 
 def _stamps(audio: Audio) -> list[SpeechStamp]:
