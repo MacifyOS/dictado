@@ -29,13 +29,20 @@ jobs:
           sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
 
       - name: Release notes from the changelog
+        shell: python
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v v="$version" '
-            $0 ~ "^## " v " " {found=1; next}
-            found && /^## / {exit}
-            found {print}
-          ' CHANGELOG.md > notes.md
+          import os, re
+          version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          section = re.search(rf"^## {re.escape(version)} .*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+          lines = []
+          for line in section.group(1).strip().splitlines():
+              # Join wrapped bullet lines so every item is one line on GitHub and the website.
+              if line.startswith("  ") and lines and lines[-1].startswith("- "):
+                  lines[-1] += " " + line.strip()
+              else:
+                  lines.append(line)
+          open("notes.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
       - name: Publish
         env:
