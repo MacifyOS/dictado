@@ -27,3 +27,22 @@ class Transcriber(Protocol):
         progress: Progress | None = None,
         previous: str | None = None,
     ) -> Result: ...
+
+
+BlockCallback = Callable[[Audio, float], None]
+"""Receives a 100 ms block of audio and the unix time it started."""
+
+
+class AudioCapture(Protocol):
+    """A running audio input that delivers blocks to a callback."""
+
+    def start(self) -> None: ...
+
+    def stop(self) -> None: ...
+
+    @property
+    def alive(self) -> bool: ...
+
+
+CaptureFactory = Callable[[BlockCallback], AudioCapture]
+"""Builds a microphone capture that calls the given callback."""

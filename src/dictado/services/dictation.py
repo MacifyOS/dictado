@@ -21,7 +21,7 @@ from dictado.audio.capture import Capture
 from dictado.core.files import dictation_log_path
 from dictado.core.models import Result, Segment
 from dictado.core.pcm import RATE, Audio, level, silence
-from dictado.core.ports import Transcriber
+from dictado.core.ports import CaptureFactory, Transcriber
 from dictado.core.segmentation import CHUNK_MIN, SpeechStamp, find_cut
 from dictado.core.text import most_common
 
@@ -36,11 +36,19 @@ StampFinder = Callable[[Audio], list[SpeechStamp]]
 class Recorder:
     """Keeps every microphone block of one dictation in memory."""
 
-    def __init__(self, target: str = "", on_level: Callable[[float], None] | None = None) -> None:
+    def __init__(
+        self,
+        target: str = "",
+        on_level: Callable[[float], None] | None = None,
+        *,
+        capture: CaptureFactory | None = None,
+    ) -> None:
+        """`capture` builds the microphone input; by default PipeWire's `target` node."""
         self.on_level = on_level
         self._blocks: list[Audio] = []
         self._lock = threading.Lock()
-        self._capture = Capture("mic", self._feed, target=target, name="Dictado")
+        factory = capture or (lambda feed: Capture("mic", feed, target=target, name="Dictado"))
+        self._capture = factory(self._feed)
 
     def start(self) -> None:
         self._capture.start()
