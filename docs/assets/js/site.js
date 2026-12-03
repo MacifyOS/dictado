@@ -164,50 +164,26 @@ function releaseCard(release, latest) {
   return card;
 }
 
-// Releases since Dictado joined MacifyOS, then the earlier ones from the
-// original repository, so the history is always complete.
-const SOURCES = [
-  { repo: REPO, label: "" },
-  { repo: "jdswe/dictado", label: "Before Macify OS" },
-];
-
-async function fetchReleases(repo) {
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=6`);
-  if (!response.ok) throw new Error(response.statusText);
-  return (await response.json()).filter(r => !r.draft && !r.prerelease);
-}
-
-function groupLabel(text) {
-  return Object.assign(document.createElement("p"), { className: "release-group", textContent: text });
-}
-
 async function loadReleases() {
   const list = document.getElementById("release-list");
   const version = document.getElementById("version");
-  const results = await Promise.allSettled(SOURCES.map(s => fetchReleases(s.repo)));
-  const nodes = [];
-  let first = true;
-  results.forEach((result, i) => {
-    if (result.status !== "fulfilled" || !result.value.length) return;
-    if (SOURCES[i].label) nodes.push(groupLabel(SOURCES[i].label));
-    result.value.forEach(release => {
-      nodes.push(releaseCard(release, first));
-      if (first) version.textContent = release.tag_name;
-      first = false;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=4`);
+    if (!response.ok) throw new Error(response.statusText);
+    const releases = (await response.json()).filter(r => !r.draft && !r.prerelease);
+    if (!releases.length) throw new Error("no releases");
+    version.textContent = releases[0].tag_name;
+    list.replaceChildren(...releases.map((r, i) => releaseCard(r, i === 0)));
+  } catch {
+    version.textContent = "on GitHub";
+    const card = document.createElement("div");
+    card.className = "card";
+    const link = Object.assign(document.createElement("a"), {
+      href: `https://github.com/${REPO}/releases`, textContent: "GitHub Releases",
     });
-  });
-  if (nodes.length) {
-    list.replaceChildren(...nodes);
-    return;
+    card.append("See every version on ", link, ".");
+    list.replaceChildren(card);
   }
-  version.textContent = "on GitHub";
-  const card = document.createElement("div");
-  card.className = "card";
-  const link = Object.assign(document.createElement("a"), {
-    href: `https://github.com/${REPO}/releases`, textContent: "GitHub Releases",
-  });
-  card.append("See every version on ", link, ".");
-  list.replaceChildren(card);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
