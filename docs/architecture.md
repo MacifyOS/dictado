@@ -102,7 +102,8 @@ channel. Two layers handle it:
 
 ## Speed
 
-AMD Ryzen 5 7520U, CPU only, int8, 4 threads, 60 s of speech, with another program using three
+Reference measurements — results vary with your computer, so measure yours with `dictado bench`.
+Machine: AMD Ryzen 5 7520U laptop, CPU only, int8, 4 threads, 60 s of speech, with another program using three
 cores at the same time:
 
 | Model | Time | Real-time factor | Load |
