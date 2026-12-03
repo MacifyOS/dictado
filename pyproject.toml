@@ -79,6 +79,8 @@ python_version = "3.12"
 strict = true
 warn_unreachable = true
 mypy_path = "src"
+# Helper scripts run by the shell smoke test with the system Python.
+exclude = ["^tests/shell/"]
 
 [[tool.mypy.overrides]]
 module = ["faster_whisper.*", "gi.*"]

@@ -1,4 +1,4 @@
-.PHONY: help venv lint format typecheck test check clean
+.PHONY: help venv lint format typecheck test check clean lint-extension smoke
 
 VENV ?= .venv
 PY := $(VENV)/bin/python
@@ -25,7 +25,13 @@ typecheck:  ## Static type checking
 test:  ## Run the tests with coverage
 	$(PY) -m pytest --cov --cov-report=term-missing
 
-check: lint typecheck test  ## Everything CI runs
+lint-extension:  ## Lint the GNOME Shell extension (needs Node.js)
+	npm run lint
+
+smoke:  ## Load the extension in a headless GNOME Shell
+	tests/shell/smoke.sh
+
+check: lint typecheck test  ## Everything CI runs for Python
 
 clean:  ## Remove build and cache files
 	rm -rf build dist .pytest_cache .mypy_cache .ruff_cache .coverage htmlcov src/*.egg-info

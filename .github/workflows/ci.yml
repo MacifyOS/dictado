@@ -53,3 +53,26 @@ jobs:
           .venv/bin/pip install -e '.[dev]'
       - name: Test with D-Bus
         run: dbus-run-session -- .venv/bin/pytest
+
+  extension:
+    name: GNOME Shell extension
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Validate schema and metadata
+        run: |
+          glib-compile-schemas --strict --dry-run extension/*/schemas
+          python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('extension/*/metadata.json')]"
+
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh uninstall.sh tests/shell/*.sh
