@@ -12,6 +12,7 @@ import logging
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -41,6 +42,11 @@ class Release:
     version: str
     notes: str
     page: str
+    assets: tuple[tuple[str, str], ...] = ()
+    """(file name, download URL) of each file attached to the release."""
+
+    def asset(self, suffix: str) -> str | None:
+        return next((url for name, url in self.assets if name.endswith(suffix)), None)
 
     @property
     def highlights(self) -> list[str]:
@@ -68,10 +74,19 @@ def parse_release(data: dict[str, object]) -> Release | None:
         return None
     notes = data.get("body")
     page = data.get("html_url")
+    raw_assets = data.get("assets")
+    assets = tuple(
+        (a["name"], a["browser_download_url"])
+        for a in (raw_assets if isinstance(raw_assets, list) else [])
+        if isinstance(a, dict)
+        and isinstance(a.get("name"), str)
+        and isinstance(a.get("browser_download_url"), str)
+    )
     return Release(
         version=tag.lstrip("v"),
         notes=notes if isinstance(notes, str) else "",
         page=page if isinstance(page, str) else f"https://github.com/{REPO}/releases",
+        assets=assets,
     )
 
 
@@ -110,8 +125,43 @@ def due(stamp: Path = STAMP, now: float | None = None, interval: float = CHECK_I
     return True
 
 
-def install(log_line: Callable[[str], None] = log.info) -> None:
-    """Download and run the official installer. Raises RuntimeError if it fails."""
+DEB_PREFIX = Path("/opt/dictado")
+
+
+def installed_from_deb() -> bool:
+    """Whether this Dictado runs from the system-wide .deb package."""
+    return DEB_PREFIX in Path(sys.prefix).parents or Path(sys.prefix) == DEB_PREFIX
+
+
+def install(release: Release | None = None, log_line: Callable[[str], None] = log.info) -> bool:
+    """Install `release`. Raises RuntimeError if it fails.
+
+    Per-user installs run the official installer and are done when it returns
+    (True). A .deb install downloads the new package and opens it in the App
+    Center, where the user confirms it (returns False: not finished yet).
+    """
+    if installed_from_deb():
+        url = release.asset(".deb") if release else None
+        if not url:
+            raise RuntimeError("This release has no .deb package yet.")
+        return _open_deb(url, log_line)
+    _run_installer(log_line)
+    return True
+
+
+def _open_deb(url: str, log_line: Callable[[str], None]) -> bool:
+    folder = Path(tempfile.mkdtemp(prefix="dictado-update-"))
+    package = folder / url.rsplit("/", 1)[-1]
+    log_line(f"Downloading {package.name}")
+    with urllib.request.urlopen(url, timeout=120) as response, package.open("wb") as out:  # noqa: S310
+        out.write(response.read())
+    log_line("Opening the App Center to install it")
+    subprocess.Popen(["gio", "open", str(package)])  # noqa: S603, S607
+    return False
+
+
+def _run_installer(log_line: Callable[[str], None]) -> None:
+    """Download and run the official per-user installer."""
     with tempfile.TemporaryDirectory(prefix="dictado-update-") as folder:
         script = Path(folder) / "install.sh"
         with (

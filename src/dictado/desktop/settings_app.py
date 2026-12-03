@@ -338,16 +338,20 @@ class Window(Adw.ApplicationWindow):  # type: ignore[misc]
 
         def run() -> None:
             try:
-                updates.install(progress)
+                done = updates.install(self.release, progress)
             except Exception as e:
                 GLib.idle_add(self._update_finished, str(e))
                 return
-            GLib.idle_add(self._update_finished, "")
+            GLib.idle_add(self._update_finished, "" if done else "app-center")
 
         threading.Thread(target=run, daemon=True).start()
 
     def _update_finished(self, error: str) -> bool:
         self.update_spinner.set_visible(False)
+        if error == "app-center":
+            self.update_row.set_subtitle("Confirm the update in the App Center.")
+            self.update_button.set_sensitive(True)
+            return False
         if error:
             self.update_row.set_subtitle(error)
             self.update_button.set_sensitive(True)
