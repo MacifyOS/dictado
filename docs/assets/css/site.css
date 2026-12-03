@@ -208,6 +208,10 @@ kbd { display: inline-block; min-width: 1.9em; text-align: center; font-size: 0.
 .release ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
 .release li + li { margin-top: 6px; }
 .release code { background: rgba(0, 0, 0, 0.3); padding: 1px 6px; border-radius: 6px; font-size: 0.9em; }
+.assets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.asset { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: var(--glass-strong); border: 1px solid var(--border); transition: background 200ms, transform 200ms; }
+.asset:hover { background: var(--grad); border-color: transparent; transform: translateY(-1px); }
 .badge-latest { font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-left: 10px; background: var(--grad); vertical-align: middle; }
 
 /* FAQ */

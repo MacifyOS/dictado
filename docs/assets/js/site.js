@@ -174,7 +174,28 @@ function releaseCard(release, latest) {
     });
     card.append(list);
   }
+  const downloads = [
+    [".deb", "Ubuntu (.deb)"], [".exe", "Windows (.exe)"], [".tar.gz", "Source (.tar.gz)"],
+  ].map(([suffix, label]) => {
+    const asset = (release.assets || []).find(a => a.name.endsWith(suffix));
+    return asset && Object.assign(document.createElement("a"), {
+      className: "asset", href: asset.browser_download_url, textContent: label,
+    });
+  }).filter(Boolean);
+  if (downloads.length) {
+    const row = document.createElement("div");
+    row.className = "assets";
+    row.append(...downloads);
+    card.append(row);
+  }
   return card;
+}
+
+// Point the download buttons at the latest release's files.
+function linkDownloads(release) {
+  const deb = (release.assets || []).find(a => a.name.endsWith(".deb"));
+  const button = document.getElementById("download-deb");
+  if (deb && button) button.href = deb.browser_download_url;
 }
 
 async function loadReleases() {
@@ -186,6 +207,7 @@ async function loadReleases() {
     const releases = (await response.json()).filter(r => !r.draft && !r.prerelease);
     if (!releases.length) throw new Error("no releases");
     version.textContent = releases[0].tag_name;
+    linkDownloads(releases[0]);
     list.replaceChildren(...releases.map((r, i) => releaseCard(r, i === 0)));
   } catch {
     version.textContent = "coming soon";

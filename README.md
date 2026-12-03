@@ -31,14 +31,15 @@ Got a recording? `dictado transcribe class.mp4` writes `class.txt` with timestam
 
 ## Install
 
-**Linux** (Ubuntu with GNOME 48–50):
+**Linux** (Ubuntu with GNOME 48–50): download the
+[**.deb** from the latest release](https://github.com/MacifyOS/dictado/releases/latest), double-click
+it and choose **Install** in the App Center. Or with one command:
 
 ```bash
 curl -fsSL https://macifyos.github.io/dictado/install.sh | bash
 ```
 
-It installs whatever Ubuntu is missing (asking for your password only then) and sets up Dictado
-for your user. Then **log out and back in**.
+Then **log out and back in**.
 
 **Windows** 10 or 11: download
 [**DictadoSetup.exe**](https://github.com/MacifyOS/dictado/releases/latest/download/DictadoSetup.exe),
