@@ -7,6 +7,7 @@ signal is sent back on the main loop with ``GLib.idle_add``.
 from __future__ import annotations
 
 import logging
+import os
 import signal
 import subprocess
 import sys
@@ -371,18 +372,59 @@ def _on_unix_signal(sig: int, handler: Callable[[], bool]) -> None:
         GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig, handler)
 
 
+EXTENSION_UUID = "dictado@dictado.dev"
+EXTENSION_MARKER = (
+    Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state"))
+    / "dictado"
+    / "extension-enabled"
+)
+
+
+def enable_extension_once(marker: Path = EXTENSION_MARKER) -> bool:
+    """Turn on Dictado's GNOME Shell extension the first time the service runs.
+
+    A system-wide install (the .deb) cannot enable an extension for each user,
+    so the service does it once. If the user turns it off later, it stays off.
+    Returns whether it was enabled now.
+    """
+    if marker.exists():
+        return False
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.touch()
+    try:
+        shell = Gio.Settings.new("org.gnome.shell")
+    except Exception:
+        log.debug("GNOME Shell settings unavailable", exc_info=True)
+        return False
+    enabled = list(shell.get_strv("enabled-extensions"))
+    if EXTENSION_UUID in enabled:
+        return False
+    shell.set_strv("enabled-extensions", [*enabled, EXTENSION_UUID])
+    disabled = [e for e in shell.get_strv("disabled-extensions") if e != EXTENSION_UUID]
+    shell.set_strv("disabled-extensions", disabled)
+    log.info("Enabled the GNOME Shell extension")
+    return True
+
+
 def serve() -> int:
     """Run the service until it is asked to quit or receives SIGINT/SIGTERM."""
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
     config_mod.write_default()
+    just_enabled = enable_extension_once()
     loop = GLib.MainLoop()
     service = Service(loop)
 
     def on_name(_conn: Any, name: str) -> None:
         log.info("Service %s ready", name)
         service.preload()
+        if just_enabled:
+            service.notifier.send(
+                "Dictado is installed",
+                "Log out and back in, then hold Super+J and speak.",
+                icon="dev.dictado.Dictado",
+            )
 
     def on_lost(_conn: Any, name: str) -> None:
         log.error("Could not own %s (is another instance running?)", name)
