@@ -92,7 +92,7 @@ jobs:
           python -m pytest
       - name: Build the installer
         run: powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: DictadoSetup
           path: |
@@ -127,7 +127,7 @@ jobs:
         run: |
           apt-get remove -y dictado
           test ! -e /opt/dictado/venv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dictado-deb
           path: dist/dictado_*_all.deb*
