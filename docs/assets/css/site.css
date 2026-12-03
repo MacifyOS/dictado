@@ -181,6 +181,7 @@ kbd { display: inline-block; min-width: 1.9em; text-align: center; font-size: 0.
   transition: background 220ms, color 220ms; }
 .tabs button[aria-selected="true"] { background: var(--grad); color: var(--text); }
 .tab-panel[hidden] { display: none; }
+.tab-panel > .btn { margin-top: 6px; }
 .code { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 16px;
   background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border); font-family: var(--mono); font-size: 15px; margin-top: 10px; }
 .code code { flex: 1; overflow-x: auto; white-space: nowrap; }

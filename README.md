@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f86ff" alt="MIT license"></a>
 </p>
 
-Dictado turns your voice into text on GNOME. Whisper runs **on your own computer**: no account,
+Dictado turns your voice into text on Linux and Windows. Whisper runs **on your own computer**: no account,
 no cloud, nothing leaves it. Part of [Macify OS](https://github.com/MacifyOS).
 
 ## Dictate anywhere
@@ -31,14 +31,19 @@ Got a recording? `dictado transcribe class.mp4` writes `class.txt` with timestam
 
 ## Install
 
+**Linux** (Ubuntu with GNOME 48–50):
+
 ```bash
 curl -fsSL https://macifyos.github.io/dictado/install.sh | bash
 ```
 
 It installs whatever Ubuntu is missing (asking for your password only then) and sets up Dictado
-for your user.
+for your user. Then **log out and back in**.
 
-Then **log out and back in**. Ubuntu 26.04 with GNOME 48–50.
+**Windows** 10 or 11: download
+[**DictadoSetup.exe**](https://github.com/MacifyOS/dictado/releases/latest/download/DictadoSetup.exe),
+run it, and hold <kbd>Ctrl</kbd>+<kbd>Win</kbd>+<kbd>J</kbd> to dictate. See the
+[Windows guide](docs/windows.md).
 
 ## Make it yours
 
@@ -54,6 +59,7 @@ Shortcuts, speech model, languages and folders — in **Dictado Settings**, or i
 | | |
 | --- | --- |
 | 📖 [Guide](docs/configuration.md) | Settings, saved files, command line, uninstall |
+| 🪟 [Windows](docs/windows.md) | Install, use and remove Dictado on Windows |
 | ⚙️ [How it works](docs/architecture.md) | Architecture, Wayland typing, languages, echo, speed |
 | 🔌 [D-Bus API](docs/dbus-api.md) | Drive Dictado from other extensions and scripts |
 | 🛠️ [Development](docs/development.md) | Set up, test and release |

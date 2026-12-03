@@ -1,6 +1,12 @@
+import os
 from pathlib import Path
 
+import pytest
+
 from dictado.desktop.wallpaper import pick, uri_to_image
+
+# GNOME wallpapers are file:// URIs of POSIX paths; this module is not used on Windows.
+pytestmark = pytest.mark.skipif(os.name == "nt", reason="GNOME only")
 
 
 def test_plain_image_uri(tmp_path: Path) -> None:

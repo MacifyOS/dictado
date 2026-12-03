@@ -13,7 +13,9 @@ def test_missing_file_gives_defaults(tmp_path: Path) -> None:
 
 def test_values_are_read_and_wrong_types_ignored(tmp_path: Path) -> None:
     path = tmp_path / "config.toml"
-    path.write_text('dictation_model = "base"\ncpu_threads = "lots"\nunknown = 1\n')
+    path.write_text(
+        'dictation_model = "base"\ncpu_threads = "lots"\nunknown = 1\n', encoding="utf-8"
+    )
     cfg = config.load(path)
     assert cfg.dictation_model == "base"
     assert cfg.cpu_threads == 0

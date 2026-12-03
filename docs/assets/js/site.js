@@ -114,6 +114,11 @@ function setupTabs() {
     });
   };
   tabs.forEach(tab => tab.addEventListener("click", () => select(tab)));
+  // Visitors on Windows see the Windows installer first.
+  if (/Windows/.test(navigator.userAgent)) {
+    const windows = document.getElementById("t-windows");
+    if (windows) select(windows);
+  }
 }
 
 /* Copy buttons --------------------------------------------------------------------- */
