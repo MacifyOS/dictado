@@ -92,7 +92,7 @@ mypy_path = "src"
 exclude = ["^tests/shell/"]
 
 [[tool.mypy.overrides]]
-module = ["faster_whisper.*", "gi.*", "sounddevice.*", "pynput.*", "pystray.*", "PIL.*"]
+module = ["faster_whisper.*", "av.*", "gi.*", "sounddevice.*", "pynput.*", "pystray.*", "PIL.*"]
 ignore_missing_imports = true
 
 # --- Pytest -----------------------------------------------------------------
