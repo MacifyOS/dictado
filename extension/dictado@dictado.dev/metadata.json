@@ -1,0 +1,9 @@
+{
+  "uuid": "dictado@dictado.dev",
+  "name": "Dictado",
+  "description": "Local voice dictation (Whisper): press a shortcut, speak, and the text appears at your cursor. Recording indicator for live transcripts.",
+  "shell-version": ["48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.dictado",
+  "gettext-domain": "dictado",
+  "version-name": "0.3.0"
+}
