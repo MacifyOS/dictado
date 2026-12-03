@@ -39,10 +39,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://macifyos.github.io/dictado/"
-Source = "https://github.com/MacifyOS/dictado"
-Issues = "https://github.com/MacifyOS/dictado/issues"
-Changelog = "https://github.com/MacifyOS/dictado/blob/main/CHANGELOG.md"
+Homepage = "https://ubuntutools.github.io/dictado/"
+Source = "https://github.com/UbuntuTools/dictado"
+Issues = "https://github.com/UbuntuTools/dictado/issues"
+Changelog = "https://github.com/UbuntuTools/dictado/blob/main/CHANGELOG.md"
 
 [project.scripts]
 dictado = "dictado.cli:main"

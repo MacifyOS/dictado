@@ -8,7 +8,7 @@ from dictado.desktop.updates import Release, available, due, parse_release
 GITHUB_JSON = {
     "tag_name": "v0.5.0",
     "body": "### Added\n\n- **Faster** dictation\n- Works with `mic_source`\n",
-    "html_url": "https://github.com/MacifyOS/dictado/releases/tag/v0.5.0",
+    "html_url": "https://github.com/UbuntuTools/dictado/releases/tag/v0.5.0",
     "draft": False,
     "prerelease": False,
 }

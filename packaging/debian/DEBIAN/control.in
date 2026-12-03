@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Jose David Carranza Angarita <ing.josedavidcarranzaangarita@gmail.com>
-Homepage: https://macifyos.github.io/dictado/
+Homepage: https://ubuntutools.github.io/dictado/
 Depends: python3 (>= 3.12), python3-venv, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, ffmpeg, pipewire-bin, gnome-shell (>= 48)
 Installed-Size: @SIZE@
 Description: Private voice dictation and transcription for GNOME

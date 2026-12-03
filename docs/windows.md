@@ -4,9 +4,9 @@ Windows 10 or 11, 64-bit. Everything runs on your computer, as on Linux.
 
 ## Install
 
-1. Download [**DictadoSetup.exe**](https://github.com/MacifyOS/dictado/releases/latest/download/DictadoSetup.exe).
+1. Download [**DictadoSetup.exe**](https://github.com/UbuntuTools/dictado/releases/latest/download/DictadoSetup.exe).
    Its SHA-256 fingerprint is published next to it on the
-   [release page](https://github.com/MacifyOS/dictado/releases/latest).
+   [release page](https://github.com/UbuntuTools/dictado/releases/latest).
 2. Run it. It installs for your user only; no administrator rights are needed.
 3. Windows may show *Windows protected your PC*, because the installer is not signed with a paid
    certificate yet. Choose **More info → Run anyway**.

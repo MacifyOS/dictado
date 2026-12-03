@@ -2,7 +2,7 @@
 // copy buttons and the release list from GitHub. No dependencies, no tracking.
 "use strict";
 
-const REPO = "MacifyOS/dictado";
+const REPO = "UbuntuTools/dictado";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Header: glass background once the page scrolls ------------------------------ */

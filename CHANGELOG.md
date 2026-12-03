@@ -4,9 +4,19 @@ All notable changes to Dictado are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 0.4.1 — 2026-12-03
+
+The organization is now **Ubuntu Tools** and its address changed.
+
+### Changed
+
+- **New addresses**: the website is <https://ubuntutools.github.io/dictado/> and the code is at
+  <https://github.com/UbuntuTools/dictado>. Updates, the installers (Linux and Windows) and every
+  link use them.
+
 ## 0.4.0 — 2026-12-03
 
-Dictado now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
+Dictado now lives in the [UbuntuTools](https://github.com/UbuntuTools) organization.
 
 ### Added
 
@@ -24,7 +34,7 @@ Dictado now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
 
 - **Dictado Settings has Macify's look**: glass cards over your blurred wallpaper, with
   *Transcribe Files…* and *Open Dictations* buttons at the top.
-- New website address: <https://macifyos.github.io/dictado/>.
+- New website address: <https://ubuntutools.github.io/dictado/>.
 - The code was reorganized in layers (pure core, adapters, use cases, desktop), fully typed and
   covered by tests. Behaviour is the same as 0.3.0.
 
@@ -64,4 +74,4 @@ First release.
 - **Files**: `dictado transcribe video.mp4` writes `video.txt` with timestamps.
 - Local Whisper via faster-whisper (CPU, int8); Spanish and English detected automatically.
 - D-Bus API `dev.dictado.Dictado` for other extensions.
-- Install without sudo: `curl -fsSL https://macifyos.github.io/dictado/install.sh | bash`
+- Install without sudo: `curl -fsSL https://ubuntutools.github.io/dictado/install.sh | bash`

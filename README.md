@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://macifyos.github.io/dictado/"><b>Website</b></a> ·
-  <a href="https://github.com/MacifyOS/dictado/releases/latest"><b>Download</b></a> ·
+  <a href="https://ubuntutools.github.io/dictado/"><b>Website</b></a> ·
+  <a href="https://github.com/UbuntuTools/dictado/releases/latest"><b>Download</b></a> ·
   <a href="docs/configuration.md">Guide</a> ·
   <a href="docs/architecture.md">How it works</a>
   <br><br>
-  <a href="https://github.com/MacifyOS/dictado/actions/workflows/ci.yml"><img src="https://github.com/MacifyOS/dictado/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/MacifyOS/dictado/releases/latest"><img src="https://img.shields.io/github/v/release/MacifyOS/dictado?color=9b5cff" alt="Latest release"></a>
+  <a href="https://github.com/UbuntuTools/dictado/actions/workflows/ci.yml"><img src="https://github.com/UbuntuTools/dictado/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/UbuntuTools/dictado/releases/latest"><img src="https://img.shields.io/github/v/release/UbuntuTools/dictado?color=9b5cff" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4f86ff" alt="MIT license"></a>
 </p>
 
 Dictado turns your voice into text on Linux and Windows. Whisper runs **on your own computer**: no account,
-no cloud, nothing leaves it. Part of [Ubuntu Tools](https://github.com/MacifyOS).
+no cloud, nothing leaves it. Part of [Ubuntu Tools](https://github.com/UbuntuTools).
 
 ## Dictate anywhere
 
@@ -32,17 +32,17 @@ Got a recording? `dictado transcribe class.mp4` writes `class.txt` with timestam
 ## Install
 
 **Linux** (Ubuntu with GNOME 48–50): download the
-[**.deb** from the latest release](https://github.com/MacifyOS/dictado/releases/latest), double-click
+[**.deb** from the latest release](https://github.com/UbuntuTools/dictado/releases/latest), double-click
 it and choose **Install** in the App Center. Or with one command:
 
 ```bash
-curl -fsSL https://macifyos.github.io/dictado/install.sh | bash
+curl -fsSL https://ubuntutools.github.io/dictado/install.sh | bash
 ```
 
 Then **log out and back in**.
 
 **Windows** 10 or 11: download
-[**DictadoSetup.exe**](https://github.com/MacifyOS/dictado/releases/latest/download/DictadoSetup.exe),
+[**DictadoSetup.exe**](https://github.com/UbuntuTools/dictado/releases/latest/download/DictadoSetup.exe),
 run it, and hold <kbd>Ctrl</kbd>+<kbd>Win</kbd>+<kbd>J</kbd> to dictate. See the
 [Windows guide](docs/windows.md).
 
@@ -71,4 +71,4 @@ Shortcuts, speech model, languages and folders — in **Dictado Settings**, or i
 Audio is processed on your computer and never saved; only the text is. The speech models are the
 only download, once. Live transcripts record other people: **tell them and ask for consent**.
 
-<sub>[MIT](LICENSE) © Jose David Carranza Angarita · [Contributing](https://github.com/MacifyOS/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/MacifyOS/.github/blob/main/SECURITY.md)</sub>
+<sub>[MIT](LICENSE) © Jose David Carranza Angarita · [Contributing](https://github.com/UbuntuTools/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/UbuntuTools/.github/blob/main/SECURITY.md)</sub>
