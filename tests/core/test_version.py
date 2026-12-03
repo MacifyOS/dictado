@@ -18,3 +18,10 @@ def test_is_newer() -> None:
     assert not is_newer("0.4.0", "0.4.0")
     assert not is_newer("0.4", "0.4.0")
     assert not is_newer("0.3.9", "0.4.0.dev0")
+
+
+def test_final_release_is_newer_than_its_dev_build() -> None:
+    assert is_newer("0.4.0", "0.4.0.dev0")
+    assert is_newer("0.4.0", "0.4.0rc1")
+    assert not is_newer("0.4.0.dev0", "0.4.0")
+    assert is_newer("0.4.1.dev0", "0.4.0")
