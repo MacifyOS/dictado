@@ -1,4 +1,5 @@
 """Fake D-Bus service: checks the connection with the extension."""
+
 import sys
 from pathlib import Path
 
@@ -14,7 +15,9 @@ calls = []
 
 
 def emit(name, sig, *args):
-    conn.emit_signal(None, "/dev/dictado/Dictado", "dev.dictado.Dictado1", name, GLib.Variant(f"({sig})", args))
+    conn.emit_signal(
+        None, "/dev/dictado/Dictado", "dev.dictado.Dictado1", name, GLib.Variant(f"({sig})", args)
+    )
 
 
 def on_call(_c, _s, _p, _i, method, params, inv):
@@ -24,9 +27,13 @@ def on_call(_c, _s, _p, _i, method, params, inv):
 
 
 def get_prop(_c, _s, _p, _i, prop):
-    return {"Dictation": GLib.Variant("s", "idle"), "Transcription": GLib.Variant("s", "idle"),
-            "TranscriptPath": GLib.Variant("s", ""), "TranscriptionStarted": GLib.Variant("x", 0),
-            "ModelReady": GLib.Variant("b", True)}.get(prop)
+    return {
+        "Dictation": GLib.Variant("s", "idle"),
+        "Transcription": GLib.Variant("s", "idle"),
+        "TranscriptPath": GLib.Variant("s", ""),
+        "TranscriptionStarted": GLib.Variant("x", 0),
+        "ModelReady": GLib.Variant("b", True),
+    }.get(prop)
 
 
 def on_bus(c, _n):
@@ -42,11 +49,24 @@ def script():
     emit("StateChanged", "ss", "processing", "idle")
     emit("DictationText", "ss", "Hola mundo", "es")
     emit("StateChanged", "ss", "idle", "recording")
-    GLib.timeout_add(1500, lambda: (emit("StateChanged", "ss", "idle", "idle"), print("signals sent", flush=True), False)[2])
+    GLib.timeout_add(
+        1500,
+        lambda: (
+            emit("StateChanged", "ss", "idle", "idle"),
+            print("signals sent", flush=True),
+            False,
+        )[2],
+    )
     return False
 
 
-Gio.bus_own_name(Gio.BusType.SESSION, "dev.dictado.Dictado", Gio.BusNameOwnerFlags.NONE, on_bus,
-                 lambda *a: GLib.timeout_add(1000, script), lambda *a: sys.exit("nombre ocupado"))
+Gio.bus_own_name(
+    Gio.BusType.SESSION,
+    "dev.dictado.Dictado",
+    Gio.BusNameOwnerFlags.NONE,
+    on_bus,
+    lambda *a: GLib.timeout_add(1000, script),
+    lambda *a: sys.exit("nombre ocupado"),
+)
 GLib.timeout_add_seconds(8, loop.quit)
 loop.run()
