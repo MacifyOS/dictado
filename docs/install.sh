@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # One-line installer for Dictado:
-#   curl -fsSL https://macifyos.github.io/dictado/install.sh | bash
+#   curl -fsSL https://ubuntutools.github.io/dictado/install.sh | bash
 # Installs any missing system packages with apt, downloads the latest
 # GitHub release, checks its SHA-256 fingerprint and runs its install.sh
 # (everything else is for your user only).
 set -euo pipefail
 
-REPO="MacifyOS/dictado"
+REPO="UbuntuTools/dictado"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/dictado/src"
 
 say() { printf '\033[1m→ %s\033[0m\n' "$*"; }

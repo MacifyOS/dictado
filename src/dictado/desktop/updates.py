@@ -26,9 +26,9 @@ from dictado.core.version import is_newer
 
 log = logging.getLogger(__name__)
 
-REPO = "MacifyOS/dictado"
+REPO = "UbuntuTools/dictado"
 LATEST_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
-INSTALLER_URL = "https://macifyos.github.io/dictado/install.sh"
+INSTALLER_URL = "https://ubuntutools.github.io/dictado/install.sh"
 TIMEOUT = 15
 CHECK_INTERVAL = 24 * 60 * 60
 """The service checks at most once a day."""

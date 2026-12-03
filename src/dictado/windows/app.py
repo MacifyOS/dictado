@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 
 MUTEX_NAME = "Local\\dev.dictado.Dictado"
 LOG_FILE = config.CONFIG_DIR / "dictado.log"
-RELEASES_PAGE = "https://github.com/MacifyOS/dictado/releases/latest"
+RELEASES_PAGE = "https://github.com/UbuntuTools/dictado/releases/latest"
 MEDIA_PATTERNS = "*.mp3 *.m4a *.wav *.ogg *.opus *.flac *.mp4 *.mkv *.webm *.mov"
 
 

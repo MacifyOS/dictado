@@ -6,7 +6,7 @@ Requirements: Ubuntu 26.04 (or another GNOME 48+ desktop), Python 3.12+, `python
 `python3-venv`, `ffmpeg`, `pipewire-bin`, and Node.js 22 for linting the extension.
 
 ```bash
-git clone https://github.com/MacifyOS/dictado.git
+git clone https://github.com/UbuntuTools/dictado.git
 cd dictado
 make venv          # .venv with the dev tools; reuses the system's PyGObject
 npm ci             # ESLint for the extension
@@ -31,7 +31,7 @@ npm ci             # ESLint for the extension
   adapter (`audio/`, `engine/`, `desktop/`) and is kept thin.
 - The D-Bus interface `dev.dictado.Dictado1` must stay compatible: add, never change or remove.
 - Commits and pull requests follow the
-  [organization's contributing guide](https://github.com/MacifyOS/.github/blob/main/CONTRIBUTING.md).
+  [organization's contributing guide](https://github.com/UbuntuTools/.github/blob/main/CONTRIBUTING.md).
 
 ## Releases
 
