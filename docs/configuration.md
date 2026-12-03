@@ -26,6 +26,7 @@ Most settings are in **Dictado Settings** (*Dictado* in the app grid). All of th
 | `mic_source` | `""` | PipeWire microphone (empty = default) |
 | `mic_label`, `system_label` | `Me`, `Others` | Labels in live transcripts |
 | `echo_filter` | `true` | Drop speaker echo from the microphone |
+| `check_updates` | `true` | Look for new versions once a day and notify |
 
 ## Command line
 
@@ -39,6 +40,12 @@ dictado download                     # download the configured models
 dictado bench audio.wav base small   # measure model speed on your computer
 dictado settings                     # open Dictado Settings
 ```
+
+## Updates
+
+Dictado looks for a new version once a day and shows a notification when there is one. Open
+**Dictado Settings → Software Update** and choose **Update Now**. Updates are never installed
+without you.
 
 ## Uninstall
 

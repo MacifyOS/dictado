@@ -8,6 +8,12 @@ All notable changes to Dictado are documented here. The format follows
 
 Dictado now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
 
+### Added
+
+- **Software Update**: Dictado checks for new versions once a day and notifies you; update with
+  one click from Dictado Settings. The download's SHA-256 fingerprint is verified first. Turn the
+  daily check off with *Check Automatically* or `check_updates = false`.
+
 ### Changed
 
 - **Dictado Settings has Macify's look**: glass cards over your blurred wallpaper, with

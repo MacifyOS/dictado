@@ -21,6 +21,7 @@ button.dc-cta { padding: 10px 30px; border-radius: 999px; font-weight: 700; colo
   transition: all 180ms ease-out; }
 button.dc-cta:hover { background: linear-gradient(135deg, #6697ff, #ab70ff); box-shadow: 0 14px 40px rgba(110, 90, 255, 0.6); }
 button.dc-cta:active { transform: scale(0.97); }
+button.dc-cta.dc-small { padding: 6px 16px; font-size: 13px; box-shadow: 0 6px 18px rgba(110, 90, 255, 0.4); }
 button.dc-ghost { padding: 8px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff; transition: all 180ms ease-out; }
 button.dc-ghost:hover { background: rgba(255, 255, 255, 0.18); }

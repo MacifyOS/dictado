@@ -8,6 +8,7 @@ and the ``desktop-entry`` hint gives it Dictado's name and icon.
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,7 @@ class Notifier:
     def __init__(self) -> None:
         self._bus: Any = None
         self._files: dict[int, Path] = {}
+        self._clicks: dict[int, Callable[[], None]] = {}
         try:
             self._bus = Gio.bus_get_sync(Gio.BusType.SESSION)
             self._bus.signal_subscribe(
@@ -42,11 +44,14 @@ class Notifier:
         icon: str = "audio-input-microphone-symbolic",
         urgent: bool = False,
         file: Path | None = None,
+        on_click: Callable[[], None] | None = None,
+        button: str = "",
     ) -> None:
         """Show a notification.
 
         With `file`, it previews the file's text, clicking it opens the file and
-        a button shows it in its folder.
+        a button shows it in its folder. With `on_click`, clicking the
+        notification (or its `button`) calls it.
         """
         if not self._bus:
             return
@@ -54,6 +59,8 @@ class Notifier:
         if file:
             body = GLib.markup_escape_text(text_preview(file) or file.name)
             actions = ["default", "Open", "show-in-folder", "Show in Folder"]
+        elif on_click:
+            actions = ["default", button or "Open"]
         hints = {
             "urgency": GLib.Variant("y", 2 if urgent else 1),
             "desktop-entry": GLib.Variant("s", DESKTOP_ID),
@@ -65,10 +72,12 @@ class Notifier:
             except GLib.Error:
                 log.debug("Could not notify", exc_info=True)
                 return
+            # Kept after "closed": GNOME closes a banner when it moves to the
+            # message tray, where it can still be clicked.
             if file:
-                # Kept after "closed": GNOME closes a banner when it moves to
-                # the message tray, where it can still be clicked.
                 self._files[nid] = file
+            elif on_click:
+                self._clicks[nid] = on_click
 
         params = ("Dictado", 0, icon, summary, body, actions, hints, -1)
         self._bus.call(
@@ -86,6 +95,9 @@ class Notifier:
 
     def _on_action(self, *args: Any) -> None:
         nid, action = args[-1].unpack()
+        if nid in self._clicks:
+            self._clicks[nid]()
+            return
         path = self._files.get(nid)
         if not path:
             return

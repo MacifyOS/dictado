@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import logging
 import signal
+import subprocess
+import sys
 import threading
 import time
 from collections.abc import Callable
@@ -23,6 +25,7 @@ from dictado import config as config_mod
 from dictado.audio import decode_file
 from dictado.core.files import file_transcript_path, transcript_path
 from dictado.core.pcm import RATE, Audio
+from dictado.desktop import updates
 from dictado.desktop.bus import BUS_NAME, ERROR, INTERFACE, OBJECT_PATH, introspection_xml
 from dictado.desktop.notifications import Notifier
 from dictado.engine import Engine, speech_stamps
@@ -146,8 +149,28 @@ class Service:
                 return
             self.model_ready = True
             GLib.idle_add(_once(self._state_changed))
+            self.check_for_update()
 
         threading.Thread(target=run, name="preload", daemon=True).start()
+
+    def check_for_update(self) -> None:
+        """Once a day, tell the user when a new version is out. Never installs by itself."""
+        if not self.cfg.check_updates or not updates.due():
+            return
+        try:
+            release = updates.available()
+        except Exception:
+            log.info("Could not check for updates", exc_info=True)
+            return
+        if release:
+            log.info("Dictado %s is available", release.version)
+            self.notifier.send(
+                f"Dictado {release.version} is available",
+                "Open Dictado Settings to update.",
+                icon="software-update-available-symbolic",
+                on_click=_open_settings,
+                button="Update…",
+            )
 
     # -- dictation --------------------------------------------------------------
     def start_dictation(self) -> None:
@@ -321,6 +344,10 @@ class Service:
             self.live = None
         self.loop.quit()
         return GLib.SOURCE_REMOVE  # type: ignore[no-any-return]
+
+
+def _open_settings() -> None:
+    subprocess.Popen([sys.executable, "-m", "dictado", "settings"])
 
 
 def _once(func: Callable[[], object]) -> Callable[[], bool]:

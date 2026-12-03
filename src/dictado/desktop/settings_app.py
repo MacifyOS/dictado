@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import threading
 from importlib import resources
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from dictado import __version__, config  # noqa: E402
-from dictado.desktop import wallpaper  # noqa: E402
+from dictado.desktop import updates, wallpaper  # noqa: E402
 
 APP_ID = "dev.dictado.App"
 SCHEMA_ID = "org.gnome.shell.extensions.dictado"
@@ -76,6 +77,7 @@ class Window(Adw.ApplicationWindow):  # type: ignore[misc]
         self.cfg = config.load()
         self.settings = extension_settings()
         self._restart_id = 0
+        self.release: updates.Release | None = None
 
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26, margin_bottom=32)
         content.append(self._hero())
@@ -93,7 +95,7 @@ class Window(Adw.ApplicationWindow):  # type: ignore[misc]
             )
         content.append(self._speech())
         content.append(self._folders())
-        content.append(self._about())
+        content.append(self._updates())
 
         clamp = Adw.Clamp(maximum_size=560, margin_start=24, margin_end=24, child=content)
         scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=clamp)
@@ -274,11 +276,88 @@ class Window(Adw.ApplicationWindow):  # type: ignore[misc]
             group.add(row)
         return group
 
-    @staticmethod
-    def _about() -> Any:
-        group = Adw.PreferencesGroup()
-        group.add(Adw.ActionRow(title="Version", subtitle=__version__))
+    # -- software update -----------------------------------------------------------------
+    def _updates(self) -> Any:
+        group = Adw.PreferencesGroup(title="Software Update")
+        self.update_row = Adw.ActionRow(
+            title=f"Dictado {__version__}", subtitle="Checking for updates…"
+        )
+        self.update_spinner = Gtk.Spinner(spinning=True, valign=Gtk.Align.CENTER)
+        self.update_button = Gtk.Button(
+            label="Update Now",
+            css_classes=["dc-cta", "dc-small"],
+            valign=Gtk.Align.CENTER,
+            visible=False,
+        )
+        self.update_button.connect("clicked", lambda _b: self._install_update())
+        self.update_row.add_suffix(self.update_spinner)
+        self.update_row.add_suffix(self.update_button)
+        group.add(self.update_row)
+
+        auto = Adw.SwitchRow(
+            title="Check Automatically",
+            subtitle="Once a day, with a notification when there is a new version",
+            active=self.cfg.check_updates,
+        )
+        auto.connect(
+            "notify::active",
+            lambda r, _p: self._save("check_updates", "true" if r.get_active() else "false"),
+        )
+        group.add(auto)
+        threading.Thread(target=self._check_update, daemon=True).start()
         return group
+
+    def _check_update(self) -> None:
+        try:
+            release = updates.available()
+        except Exception:
+            GLib.idle_add(self._show_update_state, None, "Could not reach GitHub. Try again later.")
+            return
+        GLib.idle_add(self._show_update_state, release, "")
+
+    def _show_update_state(self, release: updates.Release | None, error: str) -> bool:
+        self.update_spinner.set_visible(False)
+        self.release = release
+        if error:
+            self.update_row.set_subtitle(error)
+        elif release:
+            news = release.highlights[0] if release.highlights else "See what's new on GitHub."
+            self.update_row.set_subtitle(f"Version {release.version} is available — {news}")
+            self.update_button.set_visible(True)
+        else:
+            self.update_row.set_subtitle("Dictado is up to date.")
+        return False
+
+    def _install_update(self) -> None:
+        self.update_button.set_sensitive(False)
+        self.update_spinner.set_visible(True)
+        self.update_row.set_subtitle("Downloading and verifying…")
+
+        def progress(line: str) -> None:
+            GLib.idle_add(self.update_row.set_subtitle, line.lstrip("→ ").strip()[:90])
+
+        def run() -> None:
+            try:
+                updates.install(progress)
+            except Exception as e:
+                GLib.idle_add(self._update_finished, str(e))
+                return
+            GLib.idle_add(self._update_finished, "")
+
+        threading.Thread(target=run, daemon=True).start()
+
+    def _update_finished(self, error: str) -> bool:
+        self.update_spinner.set_visible(False)
+        if error:
+            self.update_row.set_subtitle(error)
+            self.update_button.set_sensitive(True)
+            return False
+        version = self.release.version if self.release else ""
+        self.update_row.set_title(f"Dictado {version}")
+        self.update_row.set_subtitle("Updated. Log out and back in to finish.")
+        self.update_button.set_visible(False)
+        self.toasts.add_toast(Adw.Toast(title=f"Dictado {version} installed", timeout=4))
+        return False
 
     @staticmethod
     def _open(path: Path) -> None:
