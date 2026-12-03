@@ -6,6 +6,7 @@ import numpy as np
 from dictado.core.files import (
     dictation_log_path,
     file_transcript_path,
+    text_preview,
     timestamp,
     transcript_path,
 )
@@ -40,3 +41,11 @@ def test_pcm_conversion_and_levels() -> None:
     assert rms(np.zeros(0, np.float32)) == 0.0
     assert level(np.zeros(10, np.float32)) == 0.0
     assert level(np.ones(10, np.float32)) == 1.0
+
+
+def test_text_preview_skips_headers_and_times(tmp_path: Path) -> None:
+    path = tmp_path / "t.txt"
+    path.write_text("# Transcript\n\n[10:00:00] Me: hola\n[10:00:02] Others: qué tal\nfin\nmore\n")
+    assert text_preview(path) == "Me: hola\nOthers: qué tal\nfin"
+    assert text_preview(path, limit=6) == "Me: h…"
+    assert text_preview(tmp_path / "missing.txt") == ""
